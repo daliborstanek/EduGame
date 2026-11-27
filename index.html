@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KyberŠtít: Lovec Phishingu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="shield-icon">🛡️</span>
+        <div>
+          <h1>KyberŠtít</h1>
+          <span class="subtitle">Lovec Phishingu &amp; Sociálního inženýrství</span>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">Skóre</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Série</span>
+          <span class="hud-value" id="hud-streak">0🔥</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Případ</span>
+          <span class="hud-value" id="hud-progress">0 / 9</span>
+        </div>
+        <button class="btn-outline" id="btn-open-readme">O projektu (README.md)</button>
+      </div>
+    </header>
+
+    <main id="screen-start" class="screen active">
+      <div class="card hero-card">
+        <div class="badge">Interaktivní trénink kybernetické bezpečnosti</div>
+        <h2>Dokážeš odhalit digitální podvod dřív, než klikneš?</h2>
+        <p class="lead">
+          Vžij se do role bezpečnostního analytika. Každý den nám chodí desítky zpráv – některé jsou legitimní, jiné jsou rafinované pokusy o krádež hesel a peněz.
+        </p>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <div class="rule-icon">🔍</div>
+            <h3>1. Prozkoumej stopy</h3>
+            <p>Klikej na odesílatele, odkazy nebo podezřelý text ve zprávě. Inspekční nástroj odhalí skryté hlavičky a skutečnou URL adresu.</p>
+          </div>
+          <div class="rule-box">
+            <div class="rule-icon">🚩</div>
+            <h3>2. Označ varovné signály</h3>
+            <p>Pokud najdeš důkaz podvodu (např. falešnou doménu nebo umělý nátlak), označ ho jako varovný signál za bonusové body.</p>
+          </div>
+          <div class="rule-box">
+            <div class="rule-icon">⚖️</div>
+            <h3>3. Vynes verdikt</h3>
+            <p>Rozhodni, zda je zpráva bezpečná, nebo jde o phishing. Na konci získáš podrobný audit svých znalostí.</p>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-large" id="btn-start-game">Spustit bezpečnostní simulaci</button>
+      </div>
+    </main>
+
+    <main id="screen-game" class="screen">
+      <div class="game-layout">
+        <section class="message-panel card">
+          <div class="message-toolbar">
+            <span class="channel-badge" id="msg-channel">E-mail</span>
+            <span class="category-tag" id="msg-category">Analýza domén</span>
+          </div>
+
+          <div class="message-header">
+            <div class="header-row">
+              <span class="header-label">Odesílatel:</span>
+              <button class="inspectable" data-part="sender" id="part-sender"></button>
+            </div>
+            <div class="header-row" id="subject-row">
+              <span class="header-label">Předmět:</span>
+              <button class="inspectable" data-part="subject" id="part-subject"></button>
+            </div>
+          </div>
+
+          <div class="message-body" id="message-body"></div>
+
+          <div class="verdict-bar">
+            <button class="btn-safe" id="btn-verdict-safe">✅ Bezpečná zpráva</button>
+            <button class="btn-danger" id="btn-verdict-phishing">🚨 Nahlásit Phishing</button>
+          </div>
+        </section>
+
+        <aside class="inspector-panel card">
+          <h3>🔬 Forenzní inspekce</h3>
+          <p class="inspector-hint">Klikni na libovolnou zvýrazněnou část zprávy vlevo pro zobrazení technických detailů.</p>
+
+          <div class="inspector-screen" id="inspector-output">
+            <div class="empty-inspector">Čekám na výběr prvku ke kontrole...</div>
+          </div>
+
+          <div class="flags-summary">
+            <h4>Označené varovné signály (<span id="flagged-count">0</span>)</h4>
+            <ul id="flagged-list"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="feedback-overlay" id="feedback-modal">
+        <div class="feedback-card">
+          <div class="feedback-header" id="feedback-header">
+            <span id="feedback-icon"></span>
+            <h3 id="feedback-title"></h3>
+          </div>
+          <p id="feedback-explanation"></p>
+          <div class="feedback-clues" id="feedback-clues"></div>
+          <div class="feedback-footer">
+            <span class="points-earned" id="feedback-points"></span>
+            <button class="btn-primary" id="btn-next-case">Další případ →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="screen-result" class="screen">
+      <div class="card result-card">
+        <div class="badge">Závěrečný bezpečnostní audit</div>
+        <h2 id="result-rank">Bezpečnostní expert</h2>
+        <p class="lead" id="result-summary"></p>
+
+        <div class="stats-overview">
+          <div class="stat-box">
+            <span class="stat-num" id="final-score">0</span>
+            <span class="stat-desc">Celkové skóre</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="final-accuracy">0%</span>
+            <span class="stat-desc">Úspěšnost rozhodnutí</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="final-flags">0 / 0</span>
+            <span class="stat-desc">Odhalené stopy</span>
+          </div>
+        </div>
+
+        <div class="skills-breakdown">
+          <h3>Měřitelnost pokroku podle kategorií</h3>
+          <div class="skill-row">
+            <div class="skill-info">
+              <span>Analýza URL a podvržených domén</span>
+              <span id="skill-url-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="skill-url-bar"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info">
+              <span>Ověření identity odesílatele a hlaviček</span>
+              <span id="skill-sender-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="skill-sender-bar"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-info">
+              <span>Odolnost vůči sociálnímu inženýrství</span>
+              <span id="skill-social-pct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="skill-social-bar"></div></div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-large" id="btn-restart-game">Hrát znovu</button>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="readme-modal">
+      <div class="modal-content card">
+        <div class="modal-header">
+          <h3>📄 Dokumentace projektu (README.md)</h3>
+          <div class="modal-actions">
+            <button class="btn-outline" id="btn-copy-readme">Kopírovat Markdown</button>
+            <button class="btn-close" id="btn-close-readme">✕</button>
+          </div>
+        </div>
+        <pre class="readme-viewer" id="readme-text"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
