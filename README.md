@@ -1,5 +1,7 @@
 # 🛡️ KyberŠtít: Lovec Phishingu
 
+Stránka hry: https://daliborstanek.github.io/EduGame/
+
 Interaktivní webová vzdělávací hra zaměřená na rozpoznávání phishingu, smishingu (podvodných SMS) a manipulačních technik sociálního inženýrství.
 
 ## 🎯 Záměr a vzdělávací cíl
